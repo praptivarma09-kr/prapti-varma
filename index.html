@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FunZone</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #121212;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: #1f1f1f;
+            padding: 15px;
+            font-size: 24px;
+        }
+
+        nav {
+            background: #333;
+            padding: 10px;
+        }
+
+        nav button {
+            padding: 10px;
+            margin: 5px;
+            background: orange;
+            border: none;
+            cursor: pointer;
+        }
+
+        section {
+            display: none;
+            padding: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🎉 FunZone</header>
+
+<nav>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('game')">Game</button>
+    <button onclick="show('quiz')">Quiz</button>
+    <button onclick="show('joke')">Jokes</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+    <h2>Welcome 😎</h2>
+    <p>This is a fun website with game, quiz & jokes!</p>
+</section>
+
+<!-- GAME -->
+<section id="game">
+    <h2>🎮 Guess Number (1-10)</h2>
+    <input type="number" id="guess">
+    <br>
+    <button onclick="checkGame()">Check</button>
+    <p id="gameResult"></p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+    <h2 id="question"></h2>
+
+    <button onclick="selectAnswer('a')" id="a"></button>
+    <button onclick="selectAnswer('b')" id="b"></button>
+    <button onclick="selectAnswer('c')" id="c"></button>
+
+    <p id="quizResult"></p>
+</section>
+
+<!-- JOKE -->
+<section id="joke">
+    <h2>😂 Joke Generator</h2>
+    <button onclick="getJoke()">Get Joke</button>
+    <p id="jokeText"></p>
+</section>
+
+<script>
+    // NAVIGATION
+    function show(id) {
+        let sections = document.querySelectorAll("section");
+        sections.forEach(s => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+
+    // GAME
+    let number = Math.floor(Math.random() * 10) + 1;
+
+    function checkGame() {
+        let guess = document.getElementById("guess").value;
+
+        if (guess == number) {
+            document.getElementById("gameResult").innerText = "🎉 Correct!";
+        } else {
+            document.getElementById("gameResult").innerText = "❌ Try Again!";
+        }
+    }
+
+    // QUIZ
+    const questions = [
+        {
+            q: "HTML stands for?",
+            a: "Hyper Text Markup Language",
+            b: "High Tool Machine",
+            c: "None",
+            correct: "a"
+        },
+        {
+            q: "CSS is used for?",
+            a: "Structure",
+            b: "Styling",
+            c: "Logic",
+            correct: "b"
+        },
+        {
+            q: "Which is browser?",
+            a: "Chrome",
+            b: "C++",
+            c: "Python",
+            correct: "a"
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQ() {
+        let q = questions[current];
+        document.getElementById("question").innerText = q.q;
+        document.getElementById("a").innerText = q.a;
+        document.getElementById("b").innerText = q.b;
+        document.getElementById("c").innerText = q.c;
+    }
+
+    function selectAnswer(ans) {
+        if (ans === questions[current].correct) {
+            score++;
+        }
+
+        current++;
+
+        if (current < questions.length) {
+            loadQ();
+        } else {
+            document.getElementById("quiz").innerHTML =
+                "<h2>🎯 Score: " + score + "/" + questions.length + "</h2>";
+        }
+    }
+
+    loadQ();
+
+    // JOKES
+    const jokeList = [
+        "😂 Why don't programmers like nature? Too many bugs!",
+        "🤣 Why did computer go to doctor? It had virus!",
+        "😆 Why Java developer wears glasses? Because he can't C!"
+    ];
+
+    function getJoke() {
+        let j = jokeList[Math.floor(Math.random() * jokeList.length)];
+        document.getElementById("jokeText").innerText = j;
+    }
+</script>
+
+</body>
+</html>
